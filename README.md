@@ -3,10 +3,10 @@
 The official Crawdad security skill for OpenClaw. Protects every agent from prompt injection, unauthorized tool execution, and PII leakage — automatically, with zero configuration.
 
 ```
-clawhub install crawdad
+git clone https://github.com/AndrewSispoidis/crawdad-openclaw ~/.openclaw/skills/crawdad
 ```
 
-That's it. On first run the skill provisions a free API key (10,000 calls/month) and hooks into every message, tool call, and response your agent processes.
+That's it. On first run the skill provisions a free API key (10,000 calls/month) and hooks into every message, tool call, and response your agent processes. Also works with Claude Code, Claude CoWork, LangChain, CrewAI, and AutoGen.
 
 ## Why This Matters
 
