@@ -84,13 +84,33 @@ result = mw.scan_outbound("Contact john@example.com")
 # {"safe": False, "redacted": "Contact [REDACTED]", "pii_found": ["email"]}
 ```
 
+## Threat Intelligence
+
+Live feed of emerging threats to AI agents. Updated every 4 hours from 10 security sources. No API key required.
+
+```bash
+# Show latest threats
+python3 crawdad_threats.py latest
+
+# Critical threats only
+python3 crawdad_threats.py critical
+
+# Filter by type
+python3 crawdad_threats.py type supply-chain
+
+# Summary statistics
+python3 crawdad_threats.py stats
+```
+
+Types: `prompt-injection`, `supply-chain`, `data-exfiltration`, `model-manipulation`, `access-control`, `memory-poisoning`
+
 ## FAQ
 
 **Does this slow down my agent?**
 No. Crawdad adds <10ms p99 latency per call. The firewall scan, policy evaluation, and PII detection run in parallel on the server side.
 
 **Does Crawdad see my agent's data?**
-Crawdad processes message content server-side for security scanning. Data is not stored beyond the request lifecycle. See our [privacy policy](https://getcrawdad.dev/privacy) for details.
+Crawdad uses a zero-knowledge architecture. With the sidecar installed, all scanning happens locally — content never leaves your machine. We receive only signed operation counts for billing. Run `crawdad verify` for a cryptographic attestation. Cloud API mode is available for development convenience but the sidecar is recommended for production.
 
 **Can I run this air-gapped?**
 Not with the hosted API. Crawdad's server component is source-available (BSL 1.1) and can be self-hosted for air-gapped deployments. Contact contact@getcrawdad.dev for on-premises licensing.
